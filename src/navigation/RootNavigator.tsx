@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../theme/colors';
 
 import { HomeScreen } from '../screens/HomeScreen';
+import { PluginScreen } from '../screens/PluginScreen';
 import { BookmarksScreen } from '../screens/BookmarksScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { WordListScreen } from '../screens/WordListScreen';
@@ -57,7 +58,9 @@ function MainTabs() {
         tabBarIcon: ({ focused, color, size }) => {
           let iconName: keyof typeof Ionicons.glyphMap = 'grid';
 
-          if (route.name === 'HomeTab') {
+          if (route.name === 'PluginTab') {
+            iconName = focused ? 'extension-puzzle' : 'extension-puzzle-outline';
+          } else if (route.name === 'HomeTab') {
             iconName = focused ? 'grid' : 'grid-outline';
           } else if (route.name === 'BookmarksTab') {
             iconName = focused ? 'bookmark' : 'bookmark-outline';
@@ -69,15 +72,21 @@ function MainTabs() {
         },
       })}
     >
+      {/* 顺序：插件 / 生词本 / 分类 / 我的 */}
       <Tab.Screen
-        name="HomeTab"
-        component={HomeScreen}
-        options={{ tabBarLabel: '分类' }}
+        name="PluginTab"
+        component={PluginScreen}
+        options={{ tabBarLabel: '插件' }}
       />
       <Tab.Screen
         name="BookmarksTab"
         component={BookmarksScreen}
         options={{ tabBarLabel: '生词本' }}
+      />
+      <Tab.Screen
+        name="HomeTab"
+        component={HomeScreen}
+        options={{ tabBarLabel: '分类' }}
       />
       <Tab.Screen
         name="ProfileTab"

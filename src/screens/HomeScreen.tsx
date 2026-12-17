@@ -1028,7 +1028,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           />
         </View>
         <View style={styles.brandTextWrap}>
-          <Text style={styles.brandTitle}>糍粑分类背单词</Text>
+          <Text style={styles.brandTitle}>糍粑看美剧学英语</Text>
         </View>
       </View>
 
